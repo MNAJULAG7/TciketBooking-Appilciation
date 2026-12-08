@@ -39,8 +39,8 @@ services:
     networks:
       - backend
     environment:
-      DB_USER: root
-      DB_PASS: manju
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     restart: always
   # ---------------- USER SERVICE ----------------
   user-service:
@@ -54,8 +54,8 @@ services:
     networks:
       - backend
     environment:
-      DB_USER: root
-      DB_PASS: manju
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     restart: always
 
   # ---------------- BOOKING SERVICE ----------------
@@ -71,8 +71,8 @@ services:
     networks:
       - backend
     environment:
-      DB_USER: root
-      DB_PASS: manju
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     restart: always
 
   # ---------------- SEAT SERVICE ----------------
@@ -87,8 +87,8 @@ services:
     networks:
       - backend
     environment:
-      DB_USER: root
-      DB_PASS: manju
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     restart: always
   # ---------------- PAYMENT SERVICE ----------------
   payment-service:
@@ -103,8 +103,8 @@ services:
     networks:
       - backend
     environment:
-      DB_USER: root
-      DB_PASS: manju
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
     restart: always
 
   # ---------------- MYSQL ----------------
@@ -129,7 +129,7 @@ services:
       - "8081:80"
     environment:
       PMA_HOST: mysql
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
     depends_on:
       - mysql
     networks:
