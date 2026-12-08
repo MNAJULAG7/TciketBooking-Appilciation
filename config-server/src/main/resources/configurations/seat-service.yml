@@ -10,7 +10,7 @@ server:
 
 spring:
   datasource:
-    url:  ${MYSQL_URL:jdbc:mysql://mysql:3306/seat_service_db}
+    url: jdbc:mysql://${MYSQL_URL:mysql}:3306/seat_service_db
 #    username: root
 #    password: manju
     username: ${DB_USER}
