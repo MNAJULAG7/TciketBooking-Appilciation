@@ -3,6 +3,9 @@ eureka:
     service-url:
 #      defaultZone: http://eureka-server:8761/eureka
       defaultZone: ${EUREKA_SERVER_URL:http://eureka-server:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    ip-address: ${POD_IP}
 
 server:
   port: 9004
